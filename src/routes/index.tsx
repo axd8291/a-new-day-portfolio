@@ -72,7 +72,7 @@ function Index() {
     <>
       <header className="site-header">
         <div className="nav-inner">
-          <a href="#top" className="monogram" aria-label="Anushree De, back to top">AD<span aria-hidden="true">.</span></a>
+          <a href="#top" className="monogram" aria-label="A NEW DAY, back to top">A NEW DAY</a>
           <nav className="desktop-nav" aria-label="Main navigation">
             {nav.map(([label, id]) => <a key={label} href={`#${id}`}>{label}</a>)}
           </nav>
