@@ -88,10 +88,11 @@ function Index() {
   return (
     <>
       <header className="site-header">
+        <div className="scroll-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
         <div className="nav-inner">
           <a href="#top" className="monogram" aria-label="A NEW DAY, back to top">A NEW DAY</a>
           <nav className="desktop-nav" aria-label="Main navigation">
-            {nav.map(([label, id]) => <a key={label} href={`#${id}`}>{label}</a>)}
+            {nav.map(([label, id]) => <a key={label} href={`#${id}`} className={activeSection === id ? 'nav-active' : ''} aria-current={activeSection === id ? 'true' : undefined}>{label}</a>)}
           </nav>
           <Button variant="ghost" size="icon" className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
         </div>
