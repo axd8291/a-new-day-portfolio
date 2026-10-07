@@ -23,11 +23,11 @@ const work = [
   { title: 'One-Page Growth Plan, Capstone', description: 'A defended growth strategy for a real brand', date: 'Coming Dec 7', icon: FileText },
 ];
 const beyond = [
-  ['HCA President:', ' Grew client portfolio 33% and sourced 6 new consulting engagements'],
+  ['HCA President:', ' Grew client portfolio 33% and sourced 6 new consulting engagements. Host weekly informational sessions to help 40+ students navigate consulting'],
   ['TEDxUTAustin Curation Chair:', ' Curated 15 speakers from 100 applications for 700+ attendees; coached speakers across delivery'],
   ['Passionate about:', ' Policy research, line dancing (currently learning "Rude Dude"), the intersection of finance and social impact'],
 ];
-const nav: Array<[string, string]> = [['View My Work', 'portfolio'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Portfolio', 'portfolio'], ['Beyond', 'beyond'], ['Looking For', 'looking-for']];
+const nav: Array<[string, string]> = [['View My Work', 'portfolio'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Portfolio', 'portfolio'], ['Beyond', 'beyond'], ['Looking For', 'looking-for'], ['AI Disclosure', 'ai-disclosure']];
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -125,6 +125,14 @@ function Index() {
         <section id="portfolio" className="page-section"><div className="content-width"><Reveal><h2>Selected Work: MKT 337H Portfolio</h2></Reveal><div className="work-list">{work.map((item, index) => <Reveal key={item.title} scale><article className="work-card"><div className="work-thumbnail" aria-hidden="true"><item.icon size={44} strokeWidth={1} /><span className="thumbnail-number">0{index + 1}</span></div><div className="work-content"><span className="coming-badge">{item.date}</span><h3>{item.title}</h3><p>{item.description}</p></div></article></Reveal>)}</div></div></section>
         <section id="beyond" className="page-section secondary-section"><Reveal className="content-width"><h2>Beyond the Classroom</h2><ul className="beyond-list">{beyond.map(([title, text]) => <li key={title}><strong>{title}</strong>{text}</li>)}</ul></Reveal></section>
         <section id="looking-for" className="page-section looking-section"><Reveal className="reading-width"><h2>What I'm Looking For</h2><p className="body-large">Summer 2027 analyst or research role at a buy-side firm (Wellington, TRS, UTIMCO, T. Rowe Price, Capital Group) or economic consulting (Analysis Group, Cornerstone). I want to combine financial analysis with real-world impact.</p></Reveal></section>
+        <section id="ai-disclosure" className="page-section secondary-section">
+          <Reveal className="reading-width">
+            <h2>AI Disclosure: How I Built This</h2>
+            <p className="body-large">Tools used: Claude (writing) and Lovable (design &amp; build).</p>
+            <p className="body-large">I used Claude's interview prompt to pull out my raw material — three experiences with numbers, positioning, and beyond-classroom activities — then had it draft copy for every section. I rewrote the About section and positioning line in my own voice, verified every number against my actual resume, and set the "New Day" sunrise theme myself — a custom design direction, not a template. Lovable rendered the initial site from a detailed build prompt I reviewed and approved; I then reviewed it against the rubric, fixed layout and styling, tested on mobile, and published.</p>
+            <p className="body-large">What I changed: multiple rewrites of the About section and positioning line, brand colors and theme chosen by me, proofreading for typos and grammar, and testing every link (resume, LinkedIn, email). The final site reflects my voice and choices, not default AI output. Every claim is true, every link works, and the design is intentional.</p>
+          </Reveal>
+        </section>
       </main>
       <footer><div className="footer-links"><a href={email}>anushreede@utexas.edu</a><a href={linkedin} target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/anushreede/</a></div><p>Built with Lovable and Claude. Content written and verified by me.</p></footer>
     </>
