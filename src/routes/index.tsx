@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUpRight, Menu, X, Image, Globe, Mail, ChartNoAxesCombined, FileText } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Menu, X, Image, Globe, Mail, ChartNoAxesCombined, FileText, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import headshot from '@/assets/anushree-de-headshot.jpg.asset.json';
+import headshot from '@/assets/anushree-de-headshot-square.jpg';
 
 const resume = 'https://drive.google.com/file/d/15vwTwfaAYQbdk_UXxVXbjyzA25phNBom/view?usp=sharing';
 const linkedin = 'https://www.linkedin.com/in/anushreede/';
@@ -27,7 +27,7 @@ const beyond = [
   ['TEDxUTAustin Curation Chair:', ' Curated 15 speakers from 100 applications for 700+ attendees; coached speakers across delivery'],
   ['Passionate about:', ' Policy research, line dancing (currently learning "Rude Dude"), the intersection of finance and social impact'],
 ];
-const nav = [['View My Work', 'portfolio'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Portfolio', 'portfolio'], ['Beyond', 'beyond'], ['Looking For', 'looking-for']];
+const nav: Array<[string, string]> = [['View My Work', 'portfolio'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Portfolio', 'portfolio'], ['Beyond', 'beyond'], ['Looking For', 'looking-for']];
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -90,7 +90,7 @@ function Index() {
       <header className="site-header">
         <div className="scroll-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
         <div className="nav-inner">
-          <a href="#top" className="monogram" aria-label="A NEW DAY, back to top">A NEW DAY</a>
+          <a href="#top" className="monogram" aria-label="A NEW DAY, back to top"><Sun className="monogram-sun" aria-hidden="true" />A NEW DAY</a>
           <nav className="desktop-nav" aria-label="Main navigation">
             {nav.map(([label, id]) => <a key={label} href={`#${id}`} className={activeSection === id ? 'nav-active' : ''} aria-current={activeSection === id ? 'true' : undefined}>{label}</a>)}
           </nav>
@@ -102,7 +102,7 @@ function Index() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="sun" aria-hidden="true" />
           <div className="hero-inner">
-            <div className="portrait-wrap"><img className="portrait" src={headshot.url} alt="Anushree De" fetchPriority="high" /></div>
+            <div className="portrait-wrap"><img className="portrait" src={headshot} alt="Anushree De" fetchPriority="high" /></div>
             <div className="hero-copy">
               <h1 id="hero-title">Anushree (Anu) De</h1>
               <p className="positioning">{positioning}</p>
