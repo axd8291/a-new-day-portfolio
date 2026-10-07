@@ -86,7 +86,7 @@ function Index() {
           <div className="hero-inner">
             <div className="portrait-wrap"><img className="portrait" src={headshot.url} alt="Anushree De" fetchPriority="high" /></div>
             <div className="hero-copy">
-              <h1 id="hero-title">Anushree De</h1>
+              <h1 id="hero-title">Anushree (Anu) De</h1>
               <p className="positioning">{positioning}</p>
               <div className="hero-actions">
                 <Button asChild className="portfolio-button"><a href="#portfolio">View My Work<ArrowDown aria-hidden="true" /></a></Button>
