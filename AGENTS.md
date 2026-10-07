@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the portfolio as a single index route with in-page anchors and route-specific metadata; this preserves the one-page recruiter flow.
+- Define the portfolio palette and animation timing in global semantic CSS tokens; this keeps all sections and controls consistent.
+- Use the shared Button component for commands and CTA anchors, and a reusable IntersectionObserver reveal wrapper for scroll animations; this keeps interaction and reduced-motion behavior uniform.
