@@ -27,7 +27,7 @@ const beyond = [
   ['TEDxUTAustin Curation Chair:', ' Curated 15 speakers from 100 applications for 700+ attendees; coached speakers across delivery'],
   ['Passionate about:', ' Policy research, line dancing (currently learning "Rude Dude"), the intersection of finance and social impact'],
 ];
-const nav = [['View My Work', 'portfolio'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Portfolio', 'portfolio'], ['Beyond', 'beyond'], ['Looking For', 'looking-for']];
+const nav: Array<[string, string]> = [['View My Work', 'portfolio'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Portfolio', 'portfolio'], ['Beyond', 'beyond'], ['Looking For', 'looking-for']];
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -102,7 +102,7 @@ function Index() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="sun" aria-hidden="true" />
           <div className="hero-inner">
-            <div className="portrait-wrap"><img className="portrait" src={headshot.url} alt="Anushree De" fetchPriority="high" /></div>
+            <div className="portrait-wrap"><img className="portrait" src={headshot} alt="Anushree De" fetchPriority="high" /></div>
             <div className="hero-copy">
               <h1 id="hero-title">Anushree (Anu) De</h1>
               <p className="positioning">{positioning}</p>
