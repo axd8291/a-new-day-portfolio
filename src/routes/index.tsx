@@ -100,9 +100,8 @@ function Index() {
       </header>
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="sun" aria-hidden="true" />
           <div className="hero-inner">
-            <div className="portrait-wrap"><img className="portrait" src={headshot} alt="Anushree De" fetchPriority="high" /></div>
+            <div className="portrait-wrap"><div className="sun" aria-hidden="true" /><img className="portrait" src={headshot} alt="Anushree De" fetchPriority="high" /></div>
             <div className="hero-copy">
               <h1 id="hero-title">Anushree (Anu) De</h1>
               <p className="positioning">{positioning}</p>

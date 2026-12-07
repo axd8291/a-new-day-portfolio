@@ -44,7 +44,11 @@
   --sun-halo: oklch(0.86 0.14 82 / 0.28);
   --sun-ray: oklch(0.83 0.12 78 / 0.22);
   --sun-duration: 10s;
+  --sun-arrive-duration: 4s;
   --sun-drift-duration: 20s;
+  --sun-start-x: -180px;
+  --sun-start-y: 240px;
+  --sun-opacity: 0.9;
   --fade-duration: 400ms;
 }
 * { box-sizing: border-box; border-color: var(--secondary); }
@@ -65,18 +69,19 @@ a { text-decoration: none; }
 main { padding-top: 60px; }
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--secondary); }
 .hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0,1fr); align-items: center; gap: 60px; padding: 100px 24px 100px; }
-.portrait-wrap { display: flex; justify-content: center; }
-.portrait { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; object-position: center; border: 6px solid var(--background); box-shadow: 0 0 0 1px var(--gold); }
+.portrait-wrap { position: relative; display: flex; justify-content: center; }
+.portrait { position: relative; z-index: 1; width: 200px; height: 200px; border-radius: 50%; object-fit: cover; object-position: center; border: 6px solid var(--background); box-shadow: 0 0 0 1px var(--gold); }
 h1 { font-size: 48px; font-weight: 700; line-height: 1.1; color: var(--primary); margin: 0 0 22px; }
 .positioning { font-size: 24px; font-weight: 600; line-height: 1.5; margin: 0; }
 .hero-actions { display: grid; grid-template-columns: repeat(4, max-content); gap: 12px; margin-top: 30px; }
-.portfolio-button { height: auto; min-height: 44px; padding: 12px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; background: var(--primary); color: var(--primary-foreground); box-shadow: none; animation: box-sunlight var(--sun-drift-duration) ease-in-out infinite; transition: box-shadow var(--fade-duration) ease-in; }
+.portfolio-button { height: auto; min-height: 44px; padding: 12px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; background: var(--primary); color: var(--primary-foreground); box-shadow: none; animation: box-sunlight var(--sun-drift-duration) ease-in-out var(--sun-arrive-duration) infinite; transition: box-shadow var(--fade-duration) ease-in; }
 .portfolio-button:hover { background: var(--primary); box-shadow: 0 0 15px var(--gold-glow); }
-.sun { position: absolute; width: 150px; height: 150px; left: 20%; bottom: 30%; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--sun-core) 0%, var(--sun-core) 18%, var(--sun-amber) 52%, var(--sun-edge) 84%, color-mix(in oklch, var(--sun-edge) 70%, transparent) 100%); box-shadow: 0 0 24px var(--sun-halo), 0 0 70px color-mix(in oklch, var(--sun-halo) 65%, transparent); opacity: 0.9; animation: sun-drift var(--sun-drift-duration) ease-in-out infinite; will-change: transform; }
+.sun { position: absolute; z-index: 0; width: 150px; height: 150px; left: 50%; top: 50%; margin: -75px 0 0 -75px; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--sun-core) 0%, var(--sun-core) 18%, var(--sun-amber) 52%, var(--sun-edge) 84%, color-mix(in oklch, var(--sun-edge) 70%, transparent) 100%); box-shadow: 0 0 24px var(--sun-halo), 0 0 70px color-mix(in oklch, var(--sun-halo) 65%, transparent); opacity: var(--sun-opacity); translate: 0 0; animation: sun-arrive var(--sun-arrive-duration) ease-in-out both, sun-drift var(--sun-drift-duration) ease-in-out var(--sun-arrive-duration) infinite; will-change: transform, translate; }
 .sun::before { content: ''; position: absolute; inset: -32%; border-radius: 50%; background: repeating-conic-gradient(from -2deg, var(--sun-ray) 0deg 2deg, transparent 2deg 45deg); -webkit-mask: radial-gradient(circle, transparent 0 54%, var(--foreground) 59% 67%, transparent 74%); mask: radial-gradient(circle, transparent 0 54%, var(--foreground) 59% 67%, transparent 74%); opacity: 0.55; transform: rotate(11.25deg); }
 .sun::after { content: ''; position: absolute; inset: -38%; border-radius: 50%; background: radial-gradient(circle, transparent 44%, var(--sun-halo) 58%, transparent 72%); animation: sun-halo var(--sun-duration) ease-in-out infinite; will-change: transform, opacity; }
 @keyframes sun-halo { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.85; transform: scale(1.06); } }
-@keyframes sun-drift { 0%, 100% { transform: translate3d(-12px, 8px, 0); } 50% { transform: translate3d(36px, -14px, 0); } }
+@keyframes sun-arrive { 0% { translate: var(--sun-start-x) var(--sun-start-y); opacity: 0; } 25% { opacity: var(--sun-opacity); } 100% { translate: 0 0; opacity: var(--sun-opacity); } }
+@keyframes sun-drift { 0%, 100% { transform: translate3d(-38px, 12px, 0); } 50% { transform: translate3d(38px, -12px, 0); } }
 @keyframes box-sunlight { 0%, 100% { background: var(--primary); box-shadow: none; } 50% { background: var(--primary-sunlit); box-shadow: 0 0 18px var(--gold-glow); } }
 .page-section { padding: 60px 24px; }
 .secondary-section { background: var(--secondary); }
@@ -117,7 +122,6 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
   .hero-inner { grid-template-columns: 200px minmax(0,1fr); gap: 32px; padding: 80px 32px; }
   .hero-actions { grid-template-columns: repeat(2,max-content); }
   .desktop-nav { gap: 16px; }
-  .sun { left: 10%; }
 }
 @media (max-width: 767px) {
   .nav-inner { padding: 0 12px; }
@@ -132,7 +136,7 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
   .positioning { font-size: 24px; line-height: 1.45; }
   .hero-actions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 28px; }
   .portfolio-button { padding: 12px; }
-  .sun { width: 100px; height: 100px; left: 3%; top: 86px; bottom: auto; opacity: 0.5; }
+  .sun { --sun-start-x: -110px; --sun-start-y: 500px; --sun-opacity: 0.55; width: 100px; height: 100px; margin: -50px 0 0 -50px; }
   .hero-copy { background: color-mix(in oklch, var(--background) 94%, transparent); }
   .page-section { padding: 40px 24px; }
   h2 { margin-bottom: 24px; }
@@ -147,7 +151,7 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .sun { opacity: 0.85; }
+  .sun { opacity: var(--sun-opacity); translate: 0 0; transform: none; }
   .sun::after { opacity: 0.6; transform: none; }
   .reveal-ready { opacity: 1; transform: none; }
 }
