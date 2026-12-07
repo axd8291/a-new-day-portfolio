@@ -30,6 +30,7 @@
   --background: oklch(0.977 0.0045 78.3);
   --secondary: oklch(0.925 0.0047 78.3);
   --primary: oklch(0.5834 0.149 48.1);
+  --primary-sunlit: oklch(0.52 0.145 64);
   --gold: oklch(0.753 0.0842 66.8);
   --foreground: oklch(0.2931 0 0);
   --card: oklch(0.9502 0.0045 78.3);
@@ -43,6 +44,7 @@
   --sun-halo: oklch(0.86 0.14 82 / 0.28);
   --sun-ray: oklch(0.83 0.12 78 / 0.22);
   --sun-duration: 10s;
+  --sun-drift-duration: 20s;
   --fade-duration: 400ms;
 }
 * { box-sizing: border-box; border-color: var(--secondary); }
@@ -68,12 +70,14 @@ main { padding-top: 60px; }
 h1 { font-size: 48px; font-weight: 700; line-height: 1.1; color: var(--primary); margin: 0 0 22px; }
 .positioning { font-size: 24px; font-weight: 600; line-height: 1.5; margin: 0; }
 .hero-actions { display: grid; grid-template-columns: repeat(4, max-content); gap: 12px; margin-top: 30px; }
-.portfolio-button { height: auto; min-height: 44px; padding: 12px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; background: var(--primary); color: var(--primary-foreground); box-shadow: none; transition: box-shadow var(--fade-duration) ease-in; }
+.portfolio-button { height: auto; min-height: 44px; padding: 12px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; background: var(--primary); color: var(--primary-foreground); box-shadow: none; animation: box-sunlight var(--sun-drift-duration) ease-in-out infinite; transition: box-shadow var(--fade-duration) ease-in; }
 .portfolio-button:hover { background: var(--primary); box-shadow: 0 0 15px var(--gold-glow); }
-.sun { position: absolute; width: 150px; height: 150px; left: 20%; bottom: 30%; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--sun-core) 0%, var(--sun-core) 18%, var(--sun-amber) 52%, var(--sun-edge) 84%, color-mix(in oklch, var(--sun-edge) 70%, transparent) 100%); box-shadow: 0 0 24px var(--sun-halo), 0 0 70px color-mix(in oklch, var(--sun-halo) 65%, transparent); opacity: 0.9; }
+.sun { position: absolute; width: 150px; height: 150px; left: 20%; bottom: 30%; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--sun-core) 0%, var(--sun-core) 18%, var(--sun-amber) 52%, var(--sun-edge) 84%, color-mix(in oklch, var(--sun-edge) 70%, transparent) 100%); box-shadow: 0 0 24px var(--sun-halo), 0 0 70px color-mix(in oklch, var(--sun-halo) 65%, transparent); opacity: 0.9; animation: sun-drift var(--sun-drift-duration) ease-in-out infinite; will-change: transform; }
 .sun::before { content: ''; position: absolute; inset: -32%; border-radius: 50%; background: repeating-conic-gradient(from -2deg, var(--sun-ray) 0deg 2deg, transparent 2deg 45deg); -webkit-mask: radial-gradient(circle, transparent 0 54%, var(--foreground) 59% 67%, transparent 74%); mask: radial-gradient(circle, transparent 0 54%, var(--foreground) 59% 67%, transparent 74%); opacity: 0.55; transform: rotate(11.25deg); }
 .sun::after { content: ''; position: absolute; inset: -38%; border-radius: 50%; background: radial-gradient(circle, transparent 44%, var(--sun-halo) 58%, transparent 72%); animation: sun-halo var(--sun-duration) ease-in-out infinite; will-change: transform, opacity; }
 @keyframes sun-halo { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.85; transform: scale(1.06); } }
+@keyframes sun-drift { 0%, 100% { transform: translate3d(-12px, 8px, 0); } 50% { transform: translate3d(36px, -14px, 0); } }
+@keyframes box-sunlight { 0%, 100% { background: var(--primary); box-shadow: none; } 50% { background: var(--primary-sunlit); box-shadow: 0 0 18px var(--gold-glow); } }
 .page-section { padding: 60px 24px; }
 .secondary-section { background: var(--secondary); }
 .content-width { max-width: 960px; margin: 0 auto; }
