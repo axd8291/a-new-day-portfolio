@@ -37,6 +37,12 @@
   --primary-foreground: oklch(1 0 0);
   --shadow: oklch(0 0 0 / 0.045);
   --gold-glow: oklch(0.753 0.0842 66.8 / 0.4);
+  --sun-core: oklch(0.96 0.09 96);
+  --sun-amber: oklch(0.86 0.14 82);
+  --sun-edge: oklch(0.77 0.15 62);
+  --sun-halo: oklch(0.86 0.14 82 / 0.28);
+  --sun-ray: oklch(0.83 0.12 78 / 0.22);
+  --sun-duration: 10s;
   --fade-duration: 400ms;
 }
 * { box-sizing: border-box; border-color: var(--secondary); }
@@ -64,8 +70,10 @@ h1 { font-size: 48px; font-weight: 700; line-height: 1.1; color: var(--primary);
 .hero-actions { display: grid; grid-template-columns: repeat(4, max-content); gap: 12px; margin-top: 30px; }
 .portfolio-button { height: auto; min-height: 44px; padding: 12px 16px; border-radius: 4px; font-size: 14px; font-weight: 700; background: var(--primary); color: var(--primary-foreground); box-shadow: none; transition: box-shadow var(--fade-duration) ease-in; }
 .portfolio-button:hover { background: var(--primary); box-shadow: 0 0 15px var(--gold-glow); }
-.sun { position: absolute; width: 150px; height: 150px; left: 20%; bottom: 30%; border-radius: 50%; background: linear-gradient(150deg, var(--gold), var(--primary)); animation: sunrise 4s ease-in forwards; }
-@keyframes sunrise { from { opacity: 0; transform: translate(-200px, 400px); } to { opacity: 1; transform: translate(0,0); } }
+.sun { position: absolute; width: 150px; height: 150px; left: 20%; bottom: 30%; border-radius: 50%; background: radial-gradient(circle at 38% 34%, var(--sun-core) 0%, var(--sun-core) 18%, var(--sun-amber) 52%, var(--sun-edge) 84%, color-mix(in oklch, var(--sun-edge) 70%, transparent) 100%); box-shadow: 0 0 24px var(--sun-halo), 0 0 70px color-mix(in oklch, var(--sun-halo) 65%, transparent); opacity: 0.9; }
+.sun::before { content: ''; position: absolute; inset: -32%; border-radius: 50%; background: repeating-conic-gradient(from -2deg, var(--sun-ray) 0deg 2deg, transparent 2deg 45deg); -webkit-mask: radial-gradient(circle, transparent 0 54%, var(--foreground) 59% 67%, transparent 74%); mask: radial-gradient(circle, transparent 0 54%, var(--foreground) 59% 67%, transparent 74%); opacity: 0.55; transform: rotate(11.25deg); }
+.sun::after { content: ''; position: absolute; inset: -38%; border-radius: 50%; background: radial-gradient(circle, transparent 44%, var(--sun-halo) 58%, transparent 72%); animation: sun-halo var(--sun-duration) ease-in-out infinite; will-change: transform, opacity; }
+@keyframes sun-halo { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.85; transform: scale(1.06); } }
 .page-section { padding: 60px 24px; }
 .secondary-section { background: var(--secondary); }
 .content-width { max-width: 960px; margin: 0 auto; }
@@ -120,7 +128,7 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
   .positioning { font-size: 24px; line-height: 1.45; }
   .hero-actions { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 28px; }
   .portfolio-button { padding: 12px; }
-  .sun { width: 100px; height: 100px; left: 20%; bottom: 30%; opacity: 0; }
+  .sun { width: 100px; height: 100px; left: 3%; top: 86px; bottom: auto; opacity: 0.5; }
   .hero-copy { background: color-mix(in oklch, var(--background) 94%, transparent); }
   .page-section { padding: 40px 24px; }
   h2 { margin-bottom: 24px; }
@@ -135,6 +143,7 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .sun { opacity: 1; }
+  .sun { opacity: 0.85; }
+  .sun::after { opacity: 0.6; transform: none; }
   .reveal-ready { opacity: 1; transform: none; }
 }
