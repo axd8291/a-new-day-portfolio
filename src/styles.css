@@ -97,14 +97,7 @@ strong { font-weight: 600; }
 .skills-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
 .skills-grid li { background: var(--card); padding: 8px 12px; border-radius: 6px; font-size: 12px; line-height: 1.6; }
 .work-list { display: grid; gap: 24px; }
-.work-card { position: relative; background: var(--card); border-radius: 8px; overflow: hidden; display: grid; grid-template-columns: 32% minmax(0,1fr); box-shadow: 0 4px 16px var(--shadow); }
-.work-thumbnail { min-height: 200px; background: var(--thumbnail); display: flex; align-items: center; justify-content: center; position: relative; color: var(--foreground); }
-.work-thumbnail svg { opacity: 0.28; }
-.thumbnail-number { position: absolute; bottom: 18px; left: 22px; font-size: 12px; opacity: 0.6; }
-.work-content { padding: 66px 30px 32px; align-self: center; min-width: 0; }
-.coming-badge { position: absolute; right: 20px; top: 20px; background: var(--primary); color: var(--primary-foreground); font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 4px; }
 h3 { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 0 0 10px; }
-.work-content p { font-size: 16px; line-height: 1.6; margin: 0; }
 .beyond-list { padding: 0; list-style: none; margin: 0; display: grid; gap: 20px; }
 .beyond-list li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.6; }
 .beyond-list li::before { content: ''; width: 5px; height: 5px; background: var(--primary); border-radius: 50%; position: absolute; left: 0; top: 11px; }
@@ -142,10 +135,6 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
   h2 { margin-bottom: 24px; }
   .experience-card { padding: 24px; grid-template-columns: minmax(0,1fr); gap: 12px; }
   .skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-  .work-card { grid-template-columns: minmax(0,1fr); }
-  .work-content { padding: 24px; }
-  .work-thumbnail { min-height: 200px; }
-  .coming-badge { right: 16px; top: 16px; }
   .footer-links { flex-direction: column; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -155,3 +144,24 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
   .sun::after { opacity: 0.6; transform: none; }
   .reveal-ready { opacity: 1; transform: none; }
 }
+
+.work-card { background: var(--card); border-radius: 8px; padding: 28px; box-shadow: 0 4px 16px var(--shadow); display: grid; gap: 20px; min-width: 0; }
+.work-head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; align-items: start; }
+.work-heading { min-width: 0; }
+.work-heading h3 { margin: 0 0 6px; font-size: 22px; }
+.work-heading p { margin: 0; font-size: 16px; line-height: 1.5; }
+.status-badge { background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 4px; white-space: nowrap; }
+.work-assets { display: grid; gap: 18px; border-top: 1px solid var(--thumbnail); padding-top: 18px; }
+.assets-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.asset-block { display: grid; gap: 10px; min-width: 0; }
+.asset-label { font-size: 14px; font-weight: 700; }
+.asset-placeholder { background: var(--thumbnail); border: 2px dashed var(--foreground); border-radius: 6px; min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; opacity: .75; text-align: center; padding: 16px; }
+.asset-placeholder span { font-weight: 700; }
+.asset-placeholder small { font-size: 12px; }
+.asset-tall { aspect-ratio: 9 / 16; max-width: 240px; min-height: 0; }
+.asset-action { justify-self: start; }
+.copy-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; background: var(--background); border-radius: 6px; padding: 12px 14px; }
+.copy-text { min-width: 0; }
+.copy-text p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.asset-note { font-size: 12px; line-height: 1.6; margin: 0; opacity: .8; }
+@media (max-width: 767px) { .work-card { padding: 20px; } .copy-row { grid-template-columns: minmax(0,1fr); } .copy-row button { justify-self: start; } }

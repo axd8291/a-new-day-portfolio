@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowUpRight, Menu, X, Image, Globe, Mail, ChartNoAxesCombined, FileText, Sun } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Menu, X, Image, FileText, Sun, Play, Copy, Check, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import headshot from '@/assets/anushree-de-headshot-square.jpg';
 
@@ -15,13 +15,55 @@ const experiences = [
   ['Paragon Policy, City of Fort Collins (Policy Research Fellow):', ' Led research across 16 resident assistance programs, interviewed staff, documented 7 systemic barriers, and delivered the strongest analytical recommendations among 4 cross-functional teams.'],
 ];
 const skills = ['Excel', 'R Studio', 'Bloomberg Terminal', 'FactSet', 'EMMA', 'Financial Modeling', 'Regression Analysis', 'Framer', 'Adobe Suite', 'Apollo', 'SEO', 'LLMO', 'Spanish (Advanced)', 'Bengali (Conversational)'];
-const work = [
-  { title: 'Three Brand Content Pieces', description: 'Multi-format creative (video, images, social copy) from one brand brief', date: 'Coming Oct 14', icon: Image },
-  { title: 'Campaign Microsite', description: 'A live product launch landing page', date: 'Coming Nov 4', icon: Globe },
-  { title: 'IMC Campaign Brief + Email Sequence', description: 'Integrated channel plan and 3-email nurture sequence', date: 'Coming Nov 11', icon: Mail },
-  { title: 'CLV Dashboard + Retention Analysis', description: 'Customer lifetime value model for two customer segments', date: 'Coming Nov 16', icon: ChartNoAxesCombined },
-  { title: 'One-Page Growth Plan, Capstone', description: 'A defended growth strategy for a real brand', date: 'Coming Dec 7', icon: FileText },
+type Asset =
+  | { kind: 'video'; label: string; placeholder: string }
+  | { kind: 'image'; label: string; placeholder: string }
+  | { kind: 'copy'; items: Array<[string, string]> }
+  | { kind: 'note'; text: string }
+  | { kind: 'pdf'; label: string; placeholder: string; action: string };
+const work: Array<{ title: string; subtitle: string; badge?: string; assets: Asset[] }> = [
+  { title: 'Three Brand Content Pieces', subtitle: 'Multi-format creative (video, images, social copy) from one brand brief', assets: [
+    { kind: 'video', label: 'Bevo & the Shark Hydration Ad (8 sec, vertical)', placeholder: '[VIDEO FILE]' },
+    { kind: 'image', label: 'Bevo & the Shark at the Brita Cooler.', placeholder: '[IMAGE FILE]' },
+    { kind: 'copy', items: [
+      ['Caption (Instagram/TikTok)', "Bevo said he's thirsty and the shark said bet 💧🤘 Stay hydrated, Hook 'em. Tap the link. #ad"],
+      ['Email subject line', "Bevo's thirsty. The shark's already on it 🤘"],
+      ['Email preview text', 'Game Day hydration just got a shark. Grab your Brita before kickoff.'],
+      ['Email body', "Bevo's thirsty. The shark's already on it 🤘"],
+    ] },
+    { kind: 'note', text: 'I used OpenAI for the 3-frame storyboard and 3 matching images. I used Claude for the caption and email. I reviewed each image and video myself, came up with the idea, and added background noise to the first video in iMovie.' },
+  ] },
+  { title: 'Campaign Microsite', subtitle: 'A live product launch landing page', badge: 'Completed', assets: [
+    { kind: 'pdf', label: 'Campaign PDF', placeholder: '[MICROSITE PDF]', action: 'View campaign PDF' },
+  ] },
+  { title: 'CRM Brand Newsletter', subtitle: "Holiday newsletter for Morphe's Beyond the Palette, with a revision history and schedule proof", badge: 'Completed', assets: [
+    { kind: 'pdf', label: 'Final newsletter (Issue 02)', placeholder: '[NEWSLETTER PDF A]', action: 'Open full-size' },
+    { kind: 'pdf', label: 'Revision and schedule proof', placeholder: '[NEWSLETTER PDF B]', action: 'Download' },
+  ] },
+  { title: 'CLV Dashboard + Retention Analysis', subtitle: 'Customer lifetime value model for two customer segments', badge: 'Completed', assets: [
+    { kind: 'pdf', label: 'Dashboard PDF', placeholder: '[DASHBOARD PDF]', action: 'Download' },
+  ] },
+  { title: 'Growth Plan, Capstone', subtitle: 'A defended growth strategy for a real brand', badge: 'Completed', assets: [
+    { kind: 'pdf', label: 'Growth plan PDF', placeholder: '[CAPSTONE PDF]', action: 'Download' },
+  ] },
 ];
+
+function Placeholder({ text, icon: Icon, tall = false }: { text: string; icon: typeof Image; tall?: boolean }) {
+  return <div className={`asset-placeholder ${tall ? 'asset-tall' : ''}`} data-placeholder={text}><Icon size={32} strokeWidth={1.25} aria-hidden="true" /><span>{text}</span><small>Upload file here</small></div>;
+}
+
+function CopyRow({ label, text }: { label: string; text: string }) {
+  const [copied, setCopied] = useState(false);
+  return <div className="copy-row"><div className="copy-text"><span className="asset-label">{label}</span><p>{text}</p></div><Button className="portfolio-button" onClick={() => { void navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }); }}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? 'Copied' : 'Copy'}</Button></div>;
+}
+
+function AssetBlock({ asset }: { asset: Asset }) {
+  if (asset.kind === 'copy') return <div className="asset-block"><span className="asset-label">Social copy</span>{asset.items.map(([l, t]) => <CopyRow key={l} label={l} text={t} />)}</div>;
+  if (asset.kind === 'note') return <p className="asset-note">{asset.text}</p>;
+  if (asset.kind === 'video') return <div className="asset-block"><span className="asset-label">Video: {asset.label}</span><Placeholder text={asset.placeholder} icon={Play} tall /></div>;
+  if (asset.kind === 'image') return <div className="asset-block"><span className="asset-label">Image: {asset.label}</span><Placeholder text={asset.placeholder} icon={Image} /></div>;
+  return <div className="asset-block"><span className="asset-label">{asset.label}</span><Button className="portfolio-button asset-action" disabled title="File not uploaded yet">{asset.action === 'Download' ? <Download aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}{asset.action}</Button><Placeholder text={asset.placeholder} icon={FileText} /></div>;
+}
 const beyond = [
   ['HCA President:', ' Grew client portfolio 33% and sourced 6 new consulting engagements. Host weekly informational sessions to help 40+ students navigate consulting'],
   ['TEDxUTAustin Curation Chair:', ' Curated 15 speakers from 100 applications for 700+ attendees; coached speakers across delivery'],
@@ -121,7 +163,7 @@ function Index() {
           <div className="content-width"><Reveal><h2>Experience</h2></Reveal><div className="experience-list">{experiences.map(([title, text], index) => <Reveal key={title} scale><article className="experience-card"><span className="card-index" aria-hidden="true">0{index + 1}</span><p><strong>{title}</strong>{text}</p></article></Reveal>)}</div></div>
         </section>
         <section id="skills" className="page-section secondary-section"><Reveal className="content-width"><h2>Skills &amp; Tools</h2><ul className="skills-grid">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></Reveal></section>
-        <section id="portfolio" className="page-section"><div className="content-width"><Reveal><h2>Selected Work: MKT 337H Portfolio</h2></Reveal><div className="work-list">{work.map((item, index) => <Reveal key={item.title} scale><article className="work-card"><div className="work-thumbnail" aria-hidden="true"><item.icon size={44} strokeWidth={1} /><span className="thumbnail-number">0{index + 1}</span></div><div className="work-content"><span className="coming-badge">{item.date}</span><h3>{item.title}</h3><p>{item.description}</p></div></article></Reveal>)}</div></div></section>
+        <section id="portfolio" className="page-section"><div className="content-width"><Reveal><h2>Selected Work: MKT 337H Portfolio</h2></Reveal><div className="work-list">{work.map((item) => <Reveal key={item.title}><article className="work-card"><header className="work-head"><div className="work-heading"><h3>{item.title}</h3><p>{item.subtitle}</p></div>{item.badge && <span className="status-badge">{item.badge}</span>}</header><div className="work-assets"><span className="assets-title">Assets</span>{item.assets.map((asset, i) => <AssetBlock key={i} asset={asset} />)}</div></article></Reveal>)}</div></div></section>
         <section id="beyond" className="page-section secondary-section"><Reveal className="content-width"><h2>Beyond the Classroom</h2><ul className="beyond-list">{beyond.map(([title, text]) => <li key={title}><strong>{title}</strong>{text}</li>)}</ul></Reveal></section>
         <section id="looking-for" className="page-section looking-section"><Reveal className="reading-width"><h2>What I'm Looking For</h2><p className="body-large">Summer 2027 analyst or research role at a buy-side firm (Wellington, TRS, UTIMCO, T. Rowe Price, Capital Group) or economic consulting (Analysis Group, Cornerstone). I want to combine financial analysis with real-world impact.</p></Reveal></section>
         <section id="ai-disclosure" className="page-section secondary-section">
