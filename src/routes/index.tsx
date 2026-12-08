@@ -24,8 +24,8 @@ type Asset =
   | { kind: 'pdf'; label: string; placeholder: string; src?: string };
 const work: Array<{ title: string; subtitle: string; badge?: string; assets: Asset[] }> = [
   { title: 'Three Brand Content Pieces', subtitle: 'Multi-format creative (video, images, social copy) from one brand brief', assets: [
-    { kind: 'video', label: 'Bevo & the Shark Hydration Ad (8 sec, vertical)', placeholder: '[VIDEO FILE]' },
-    { kind: 'image', label: 'Bevo & the Shark at the Brita Cooler.', placeholder: '[IMAGE FILE]' },
+    { kind: 'video', label: 'Bevo & the Shark Hydration Ad (8 sec, vertical)', placeholder: '[VIDEO FILE]', src: '/assets/bevo-shark-ad.mp4' },
+    { kind: 'image', label: 'Bevo & the Shark at the Brita Cooler.', placeholder: '[IMAGE FILE]', src: '/assets/bevo-shark-image.jpg' },
     { kind: 'copy', items: [
       ['Caption (Instagram/TikTok)', "Bevo said he's thirsty and the shark said bet 💧🤘 Stay hydrated, Hook 'em. Tap the link. #ad"],
       ['Email subject line', "Bevo's thirsty. The shark's already on it 🤘"],
@@ -35,17 +35,17 @@ const work: Array<{ title: string; subtitle: string; badge?: string; assets: Ass
     { kind: 'note', text: 'I used OpenAI for the 3-frame storyboard and 3 matching images. I used Claude for the caption and email. I reviewed each image and video myself, came up with the idea, and added background noise to the first video in iMovie.' },
   ] },
   { title: 'Campaign Microsite', subtitle: 'A live product launch landing page', badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Campaign PDF', placeholder: '[MICROSITE PDF]' },
+    { kind: 'pdf', label: 'Campaign PDF', placeholder: '[MICROSITE PDF]', src: '/assets/microsite.pdf' },
   ] },
   { title: 'CRM Brand Newsletter', subtitle: "Holiday newsletter for Morphe's Beyond the Palette, with a revision history and schedule proof", badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Final newsletter (Issue 02)', placeholder: '[NEWSLETTER PDF A]' },
-    { kind: 'pdf', label: 'Revision and schedule proof', placeholder: '[NEWSLETTER PDF B]' },
+    { kind: 'pdf', label: 'Final newsletter (Issue 02)', placeholder: '[NEWSLETTER PDF A]', src: '/assets/newsletter-issue-02.pdf' },
+    { kind: 'pdf', label: 'Revision and schedule proof', placeholder: '[NEWSLETTER PDF B]', src: '/assets/newsletter-revision-proof.pdf' },
   ] },
   { title: 'CLV Dashboard + Retention Analysis', subtitle: 'Customer lifetime value model for two customer segments', badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Dashboard PDF', placeholder: '[DASHBOARD PDF]' },
+    { kind: 'pdf', label: 'Dashboard PDF', placeholder: '[DASHBOARD PDF]', src: '/assets/clv-dashboard.pdf' },
   ] },
   { title: 'Growth Plan, Capstone', subtitle: 'A defended growth strategy for a real brand', badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Growth plan PDF', placeholder: '[CAPSTONE PDF]' },
+    { kind: 'pdf', label: 'Growth plan PDF', placeholder: '[CAPSTONE PDF]', src: '/assets/growth-plan-capstone.pdf' },
   ] },
 ];
 
