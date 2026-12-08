@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight, Menu, X, Image, FileText, Sun, Play, Copy, Check, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PdfViewer } from '@/components/PdfViewer';
 import headshot from '@/assets/anushree-de-headshot-square.jpg';
 
 const resume = 'https://drive.google.com/file/d/15vwTwfaAYQbdk_UXxVXbjyzA25phNBom/view?usp=sharing';
@@ -16,11 +17,11 @@ const experiences = [
 ];
 const skills = ['Excel', 'R Studio', 'Bloomberg Terminal', 'FactSet', 'EMMA', 'Financial Modeling', 'Regression Analysis', 'Framer', 'Adobe Suite', 'Apollo', 'SEO', 'LLMO', 'Spanish (Advanced)', 'Bengali (Conversational)'];
 type Asset =
-  | { kind: 'video'; label: string; placeholder: string }
-  | { kind: 'image'; label: string; placeholder: string }
+  | { kind: 'video'; label: string; placeholder: string; src?: string }
+  | { kind: 'image'; label: string; placeholder: string; src?: string }
   | { kind: 'copy'; items: Array<[string, string]> }
   | { kind: 'note'; text: string }
-  | { kind: 'pdf'; label: string; placeholder: string; action: string };
+  | { kind: 'pdf'; label: string; placeholder: string; src?: string };
 const work: Array<{ title: string; subtitle: string; badge?: string; assets: Asset[] }> = [
   { title: 'Three Brand Content Pieces', subtitle: 'Multi-format creative (video, images, social copy) from one brand brief', assets: [
     { kind: 'video', label: 'Bevo & the Shark Hydration Ad (8 sec, vertical)', placeholder: '[VIDEO FILE]' },
@@ -34,17 +35,17 @@ const work: Array<{ title: string; subtitle: string; badge?: string; assets: Ass
     { kind: 'note', text: 'I used OpenAI for the 3-frame storyboard and 3 matching images. I used Claude for the caption and email. I reviewed each image and video myself, came up with the idea, and added background noise to the first video in iMovie.' },
   ] },
   { title: 'Campaign Microsite', subtitle: 'A live product launch landing page', badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Campaign PDF', placeholder: '[MICROSITE PDF]', action: 'View campaign PDF' },
+    { kind: 'pdf', label: 'Campaign PDF', placeholder: '[MICROSITE PDF]' },
   ] },
   { title: 'CRM Brand Newsletter', subtitle: "Holiday newsletter for Morphe's Beyond the Palette, with a revision history and schedule proof", badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Final newsletter (Issue 02)', placeholder: '[NEWSLETTER PDF A]', action: 'Open full-size' },
-    { kind: 'pdf', label: 'Revision and schedule proof', placeholder: '[NEWSLETTER PDF B]', action: 'Download' },
+    { kind: 'pdf', label: 'Final newsletter (Issue 02)', placeholder: '[NEWSLETTER PDF A]' },
+    { kind: 'pdf', label: 'Revision and schedule proof', placeholder: '[NEWSLETTER PDF B]' },
   ] },
   { title: 'CLV Dashboard + Retention Analysis', subtitle: 'Customer lifetime value model for two customer segments', badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Dashboard PDF', placeholder: '[DASHBOARD PDF]', action: 'Download' },
+    { kind: 'pdf', label: 'Dashboard PDF', placeholder: '[DASHBOARD PDF]' },
   ] },
   { title: 'Growth Plan, Capstone', subtitle: 'A defended growth strategy for a real brand', badge: 'Completed', assets: [
-    { kind: 'pdf', label: 'Growth plan PDF', placeholder: '[CAPSTONE PDF]', action: 'Download' },
+    { kind: 'pdf', label: 'Growth plan PDF', placeholder: '[CAPSTONE PDF]' },
   ] },
 ];
 
@@ -58,11 +59,33 @@ function CopyRow({ label, text }: { label: string; text: string }) {
 }
 
 function AssetBlock({ asset }: { asset: Asset }) {
+  const [enlarged, setEnlarged] = useState(false);
   if (asset.kind === 'copy') return <div className="asset-block"><span className="asset-label">Social copy</span>{asset.items.map(([l, t]) => <CopyRow key={l} label={l} text={t} />)}</div>;
   if (asset.kind === 'note') return <p className="asset-note">{asset.text}</p>;
-  if (asset.kind === 'video') return <div className="asset-block"><span className="asset-label">Video: {asset.label}</span><Placeholder text={asset.placeholder} icon={Play} tall /></div>;
-  if (asset.kind === 'image') return <div className="asset-block"><span className="asset-label">Image: {asset.label}</span><Placeholder text={asset.placeholder} icon={Image} /></div>;
-  return <div className="asset-block"><span className="asset-label">{asset.label}</span><Button className="portfolio-button asset-action" disabled title="File not uploaded yet">{asset.action === 'Download' ? <Download aria-hidden="true" /> : <ArrowUpRight aria-hidden="true" />}{asset.action}</Button><Placeholder text={asset.placeholder} icon={FileText} /></div>;
+  if (asset.kind === 'video') return <div className="asset-block"><span className="asset-label">Video: {asset.label}</span>{asset.src ? <video className="asset-video" src={asset.src} controls playsInline preload="metadata" /> : <Placeholder text={asset.placeholder} icon={Play} tall />}</div>;
+  if (asset.kind === 'image') return <div className="asset-block"><span className="asset-label">Image: {asset.label}</span>{asset.src ? <button type="button" className="asset-image-button" onClick={() => setEnlarged(true)} aria-label={`View ${asset.label} full-size`}><img src={asset.src} alt={asset.label} /></button> : <Placeholder text={asset.placeholder} icon={Image} />}{enlarged && asset.src && <div className="lightbox" role="dialog" aria-modal="true" aria-label={asset.label} onClick={() => setEnlarged(false)}><Button className="portfolio-button lightbox-close" onClick={() => setEnlarged(false)}><X aria-hidden="true" />Close</Button><img src={asset.src} alt={asset.label} /></div>}</div>;
+  return <div className="asset-block"><div className="pdf-head"><span className="asset-label">{asset.label}</span>{asset.src ? <Button asChild className="portfolio-button asset-action"><a href={asset.src} download><Download aria-hidden="true" />Download PDF</a></Button> : <Button className="portfolio-button asset-action" disabled title="File not uploaded yet"><Download aria-hidden="true" />Download PDF</Button>}</div><PdfViewer src={asset.src} placeholder={asset.placeholder} title={asset.label} /></div>;
+}
+
+function ProjectDetail({ item, onClose }: { item: (typeof work)[number]; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [onClose]);
+  return (
+    <div className="project-detail" role="dialog" aria-modal="true" aria-labelledby="project-detail-title">
+      <div className="project-detail-bar"><Button ref={closeRef} className="portfolio-button" onClick={onClose}><X aria-hidden="true" />Back</Button></div>
+      <div className="project-detail-body">
+        <header className="work-head"><div className="work-heading"><h2 id="project-detail-title">{item.title}</h2><p>{item.subtitle}</p></div>{item.badge && <span className="status-badge">{item.badge}</span>}</header>
+        <div className="work-assets">{item.assets.map((asset, i) => <AssetBlock key={i} asset={asset} />)}</div>
+      </div>
+    </div>
+  );
 }
 const beyond = [
   ['HCA President:', ' Grew client portfolio 33% and sourced 6 new consulting engagements. Host weekly informational sessions to help 40+ students navigate consulting'],
@@ -106,6 +129,9 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [progress, setProgress] = useState(0);
+  const [openProject, setOpenProject] = useState<string | null>(null);
+  const closeProject = useCallback(() => setOpenProject(null), []);
+  const openItem = work.find((w) => w.title === openProject);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const onScroll = () => {
@@ -163,7 +189,7 @@ function Index() {
           <div className="content-width"><Reveal><h2>Experience</h2></Reveal><div className="experience-list">{experiences.map(([title, text], index) => <Reveal key={title} scale><article className="experience-card"><span className="card-index" aria-hidden="true">0{index + 1}</span><p><strong>{title}</strong>{text}</p></article></Reveal>)}</div></div>
         </section>
         <section id="skills" className="page-section secondary-section"><Reveal className="content-width"><h2>Skills &amp; Tools</h2><ul className="skills-grid">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></Reveal></section>
-        <section id="portfolio" className="page-section"><div className="content-width"><Reveal><h2>Selected Work: MKT 337H Portfolio</h2></Reveal><div className="work-list">{work.map((item) => <Reveal key={item.title}><article className="work-card"><header className="work-head"><div className="work-heading"><h3>{item.title}</h3><p>{item.subtitle}</p></div>{item.badge && <span className="status-badge">{item.badge}</span>}</header><div className="work-assets"><span className="assets-title">Assets</span>{item.assets.map((asset, i) => <AssetBlock key={i} asset={asset} />)}</div></article></Reveal>)}</div></div></section>
+        <section id="portfolio" className="page-section"><div className="content-width"><Reveal><h2>Selected Work: MKT 337H Portfolio</h2></Reveal><div className="work-list">{work.map((item) => <Reveal key={item.title}><article className="work-card"><header className="work-head"><div className="work-heading"><h3>{item.title}</h3><p>{item.subtitle}</p></div>{item.badge && <span className="status-badge">{item.badge}</span>}</header><div className="work-assets"><Button className="portfolio-button asset-action" onClick={() => setOpenProject(item.title)}><ArrowUpRight aria-hidden="true" />View project assets</Button></div></article></Reveal>)}</div></div>{openItem && <ProjectDetail item={openItem} onClose={closeProject} />}</section>
         <section id="beyond" className="page-section secondary-section"><Reveal className="content-width"><h2>Beyond the Classroom</h2><ul className="beyond-list">{beyond.map(([title, text]) => <li key={title}><strong>{title}</strong>{text}</li>)}</ul></Reveal></section>
         <section id="looking-for" className="page-section looking-section"><Reveal className="reading-width"><h2>What I'm Looking For</h2><p className="body-large">Summer 2027 analyst or research role at a buy-side firm (Wellington, TRS, UTIMCO, T. Rowe Price, Capital Group) or economic consulting (Analysis Group, Cornerstone). I want to combine financial analysis with real-world impact.</p></Reveal></section>
         <section id="ai-disclosure" className="page-section secondary-section">
