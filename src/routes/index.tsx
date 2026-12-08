@@ -97,9 +97,9 @@ const nav: Array<[string, string]> = [['View My Work', 'portfolio'], ['About', '
 export const Route = createFileRoute('/')({
   component: Index,
   head: () => ({ meta: [
-    { title: 'Anushree De | Portfolio' },
+    { title: 'A New Day Portfolio' },
     { name: 'description', content: 'Anushree De — UT Finance, Business Honors, and Plan II junior bringing financial rigor and policy insight to buy-side investing and economic consulting. Seeking a Summer 2027 analyst or research role.' },
-    { property: 'og:title', content: 'Anushree De | Portfolio' },
+    { property: 'og:title', content: 'A New Day Portfolio' },
     { property: 'og:description', content: 'Financial rigor. Policy insight. Explore Anushree De’s experience, selected work, and Summer 2027 ambitions.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
